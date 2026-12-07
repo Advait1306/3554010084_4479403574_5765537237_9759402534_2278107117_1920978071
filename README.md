@@ -9,8 +9,8 @@ This submission implements the two solutions to the Sequence Alignment problem d
 
 | Program | Approach | Time | Memory |
 |---|---|---|---|
-| `basic.py` | Bottom-up dynamic programming over the full (m+1) x (n+1) table, followed by a traceback | O(mn) | O(mn) |
-| `efficient.py` | Divide and conquer combined with DP (Hirschberg-style) | O(mn) | O(m+n) |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.py` | Bottom-up dynamic programming over the full (m+1) x (n+1) table, followed by a traceback | O(mn) | O(mn) |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py` | Divide and conquer combined with DP (Hirschberg-style) | O(mn) | O(m+n) |
 
 Both programs:
 
@@ -25,7 +25,7 @@ Both programs:
 
 ### Memory-efficient algorithm
 
-`efficient.py` splits X in half. It computes the costs of aligning the first half of X with every prefix of Y (forward pass) and the second half of X with every suffix of Y (backward pass on the reversed strings). Each pass keeps only two rows of the DP table. It then chooses the split point k in Y that minimizes the sum of the two costs, recurses on the two halves, and joins the results.
+`3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py` splits X in half. It computes the costs of aligning the first half of X with every prefix of Y (forward pass) and the second half of X with every suffix of Y (backward pass on the reversed strings). Each pass keeps only two rows of the DP table. It then chooses the split point k in Y that minimizes the sum of the two costs, recurses on the two halves, and joins the results.
 
 **Base-case threshold:** when a subproblem has m + n <= 256 (or one string has length <= 1), it is solved with the basic DP instead of recursing further. The justification is in Summary.pdf.
 
@@ -42,16 +42,16 @@ Requirements: Python 3.9 or newer (`python3 --version`). No packages to install.
 From inside the submission folder:
 
 ```bash
-chmod +x basic.sh efficient.sh        # only if the scripts are not already executable
-./basic.sh input.txt output.txt
-./efficient.sh input.txt output.txt
+chmod +x 3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.sh 3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.sh        # only if the scripts are not already executable
+./3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.sh input.txt output.txt
+./3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.sh input.txt output.txt
 ```
 
 Equivalent direct commands:
 
 ```bash
-python3 basic.py input.txt output.txt
-python3 efficient.py input.txt output.txt
+python3 3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.py input.txt output.txt
+python3 3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py input.txt output.txt
 ```
 
 The output file is created if it does not exist.
@@ -60,14 +60,14 @@ The output file is created if it does not exist.
 
 - Sample test cases 1-5: both programs produce the expected minimum costs (1296, 1128, 1980, 60, 63996).
 - All 15 files in `Datapoints/`: the basic and efficient programs give identical costs.
-- Approximate running times (Linux): every datapoint finishes within about 1 second. Sample input5 (4,096 characters per string) takes about 2-3 s with `basic.py` and about 4-5 s with `efficient.py`. The largest input allowed for the efficient version (20,000 + 20,000) takes about 2 minutes and about 13 MB of peak memory.
+- Approximate running times (Linux): every datapoint finishes within about 1 second. Sample input5 (4,096 characters per string) takes about 2-3 s with `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.py` and about 4-5 s with `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py`. The largest input allowed for the efficient version (20,000 + 20,000) takes about 2 minutes and about 13 MB of peak memory.
 
 ## Files in the submission
 
 | File | Description |
 |---|---|
-| `basic.py` | Basic DP solution |
-| `efficient.py` | Memory-efficient divide-and-conquer solution |
-| `basic.sh` | Runs `basic.py` with the two arguments |
-| `efficient.sh` | Runs `efficient.py` with the two arguments |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.py` | Basic DP solution |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py` | Memory-efficient divide-and-conquer solution |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.sh` | Runs `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_basic.py` with the two arguments |
+| `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.sh` | Runs `3554010084_4479403574_5765537237_9759402534_2278107117_1920978071_efficient.py` with the two arguments |
 | `Summary.pdf` | Datapoints table, the two graphs with analysis, the base-case threshold, contributions and AI acknowledgment |
